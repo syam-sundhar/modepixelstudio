@@ -90,7 +90,7 @@ export const PROJECTS_DATA: Project[] = [
   {
     id: 'project-02-hoodie',
     number: '02',
-    title: 'ICY OMBRÉ PLUSH KNIT HOODIE',
+    title: 'BLUE GRADIENT HOODIE',
     subtitle: 'High-Texture Gradient Apparel Showcase',
     category: 'Luxury Knitwear / Outerwear',
     tag: 'Plush Outerwear Campaign',
@@ -100,12 +100,12 @@ export const PROJECTS_DATA: Project[] = [
     secondaryPreviewImage: '/images/projects/project-02/texture-macro.webp',
     statusTag: 'Self-Initiated Concept Campaign',
     clientType: 'Premium Independent Knitwear Label',
-    creativeConcept: 'Spotlighting tactile fleece micro-textures and icy ombré transitions under cold-spectrum studio illumination.',
+    creativeConcept: 'Cool studio lighting highlights the fleece texture and the fade from blue to white.',
     visualDirection: 'Frosted backgrounds, sculptural drapery, extreme fiber definition.',
     lightingSetup: 'Broad softbox overhead with metallic side kickers for fleece pile.',
     colorPalette: ['#121824', '#7da8cc', '#cce5f7', '#f4f8fc', '#2b394a'],
     deliverables: [
-      'Front Hero in Plush Ombré',
+      'Blue Gradient Hoodie Front View',
       'Back View Gradient Transition',
       'Macro Fiber Close-up',
       'Urban Streetwear Frame',
@@ -122,7 +122,7 @@ export const PROJECTS_DATA: Project[] = [
       {
         id: 'p2-1',
         url: '/images/projects/project-02/hero-front.webp',
-        title: 'Plush Ombré Front Portrait',
+        title: 'Blue Gradient Hoodie Front View',
         caption: 'Fleece density, kangaroo pocket detail.',
         category: 'hero',
         aspectRatio: 'aspect-[3/4]',
@@ -131,8 +131,8 @@ export const PROJECTS_DATA: Project[] = [
       {
         id: 'p2-2',
         url: '/images/projects/project-02/back-view.webp',
-        title: 'Gradient Back Silhouette',
-        caption: 'White-to-blue ombré transition.',
+        title: 'Hoodie back view',
+        caption: 'Blue fades to white across the back.',
         category: 'back',
         aspectRatio: 'aspect-[3/4]',
         colSpan: 1
@@ -140,7 +140,7 @@ export const PROJECTS_DATA: Project[] = [
       {
         id: 'p2-3',
         url: '/images/projects/project-02/urban-portrait.webp',
-        title: 'Modern Urban Character',
+        title: 'Street portrait',
         caption: 'Minimalist styling and accessories.',
         category: 'lifestyle',
         aspectRatio: 'aspect-[3/4]',
@@ -149,7 +149,7 @@ export const PROJECTS_DATA: Project[] = [
       {
         id: 'p2-4',
         url: '/images/projects/project-02/campaign-full.webp',
-        title: 'Full-Length Campaign Editorial',
+        title: 'Hoodie with shoulder bag',
         caption: 'Full-body luxury streetwear presence.',
         category: 'street',
         aspectRatio: 'aspect-[3/4]',
@@ -160,14 +160,14 @@ export const PROJECTS_DATA: Project[] = [
       {
         id: 'p2-d1',
         url: '/images/projects/project-02/texture-macro.webp',
-        title: 'Fiber Texture Macro',
+        title: 'Fleece close-up',
         caption: 'Brushed sherpa yarn loops close-up.',
         category: 'macro'
       },
       {
         id: 'p2-d2',
         url: '/images/projects/project-02/reference-concept.webp',
-        title: 'Volumetric Study',
+        title: 'Model and fit study',
         caption: 'Hood drop and fabric weight check.',
         category: 'detail'
       }

@@ -11,7 +11,7 @@ const views = [
 ];
 const projects = [1, 0, 2, 3].map((index, i) => ({
   ...PROJECTS_DATA[index],
-  name: ["Ombré hoodie", "Graphic tee", "Kinetic sneaker", "Botanical serum"][
+  name: ["Blue Gradient Hoodie", "Graphic tee", "Kinetic sneaker", "Botanical serum"][
     i
   ],
 }));
@@ -21,6 +21,18 @@ export default function App() {
   const [project, setProject] = useState("");
   const [tier, setTier] = useState("");
   const [active, setActive] = useState(location.hash.slice(1));
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+    document.querySelectorAll("main h2").forEach((heading) => observer.observe(heading));
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     function sync() {
       const id = location.hash.slice(1);
@@ -45,10 +57,13 @@ export default function App() {
         <header>
           <img
             src="/images/projects/project-02/reference-raw.webp"
-            alt="Blue ombré hoodie product reference"
+            alt="Blue gradient hoodie product reference"
           />
           <article>
-            <h1 className="ts-title">From product photos to campaigns</h1>
+            <h1 className="ts-title">
+              <span>From</span>{" "}<span>product</span>{" "}
+              <span>photos to</span>{" "}<span>campaigns</span>
+            </h1>
             <p>
               MODEPIXEL creates AI imagery for fashion, footwear and beauty
               brands.
@@ -84,7 +99,7 @@ export default function App() {
             <img
               id="frame"
               src={"/images/projects/project-02/" + views[view][1] + ".webp"}
-              alt={"Ombré hoodie, " + views[view][0]}
+              alt={"Blue gradient hoodie, " + views[view][0]}
             />
             <figcaption aria-live="polite">{views[view][0]}</figcaption>
           </figure>
@@ -129,8 +144,7 @@ export default function App() {
           <div>
             <h2>Kinetic sneaker</h2>
             <p>
-              Start underneath the shoe. Follow the tread from a studio detail
-              to wet pavement.
+              See how the tread looks up close and on wet pavement.
             </p>
             <img
               src="/images/projects/project-03/onfoot-lifestyle.webp"
@@ -142,8 +156,8 @@ export default function App() {
           <div>
             <h2>Botanical serum</h2>
             <p>
-              A single amber drop sets the palette for the bottle, the
-              botanicals and the portrait.
+              The warm amber of a single drop carries through to the bottle,
+              flowers and portrait.
             </p>
             <img
               src="/images/projects/project-04/macro-dropper.webp"
@@ -177,8 +191,8 @@ export default function App() {
                     }
                   }}
                 >
-                  {p.name}
-                  <span aria-hidden>{active === p.id ? "−" : "+"}</span>
+                  <span>{p.name}</span>
+                  <span aria-hidden className="project-mark" />
                 </a>
               </h3>
               {active === p.id && (
@@ -228,7 +242,7 @@ export default function App() {
         <section id="pricing">
           <h2>Plan your shoot</h2>
           {PRICING_TIERS.map((t, i) => (
-            <div className="row" key={t.id}>
+            <div className="row" key={t.id} data-selected={tier === t.name}>
               <strong>
                 <a href="#enquiry" onClick={() => setTier(t.name)}>
                   {t.name} · {t.price}
